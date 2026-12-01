@@ -1,4 +1,4 @@
-const db = require('../database/db');
+﻿const db = require('../database/db');
 
 const colunaValida = new Set(['afazer', 'andamento', 'concluido']);
 const normalizarColuna = (value) => {
@@ -80,7 +80,7 @@ class Tarefa {
     const descricao = data.descricao || '';
     const result = await db.query(`
       INSERT INTO tarefas (texto, coluna, usuario_id, projeto_id, idprioridade, prioridade, descricao, cep, cidade_uf, cidade, uf, bairro, rua)
-      VALUES ($1, $2, $3, $4, $5, COALESCE((SELECT lower(nome) FROM prioridades WHERE id = $5), $6), $7, $8, $9, $10, $11, $12, $13)
+      VALUES ($1, $2, $3, $4, $5, COALESCE((SELECT CASE WHEN lower(nome) LIKE '%baix%' THEN 'baixa' WHEN lower(nome) LIKE '%alt%' THEN 'alta' WHEN lower(nome) LIKE '%urg%' THEN 'urgente' ELSE 'media' END FROM prioridades WHERE id = $5), $6, 'media'), $7, $8, $9, $10, $11, $12, $13)
       RETURNING *`, [texto, coluna, usuarioId, projetoId, priorityId, priority, descricao, data.cep || null, data.cidade_uf || null, data.cidade || null, data.uf || null, data.bairro || null, data.rua || null]);
     return this.buscarPorId(result.rows[0].id);
   }
@@ -129,3 +129,4 @@ class Tarefa {
 Tarefa.adicionar = Tarefa.criar;
 Tarefa.excluir = Tarefa.remover;
 module.exports = Tarefa;
+
