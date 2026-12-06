@@ -33,7 +33,8 @@ const app = express();
 
 // Middlewares globais
 app.use(cors());
-app.use(express.json());
+// Limite de 2 MB: a foto de perfil vai em base64 dentro do JSON
+app.use(express.json({ limit: '2mb' }));
 app.use(validarContentType);
 if (logger) app.use(logger);
 if (temporizador) app.use(temporizador);
