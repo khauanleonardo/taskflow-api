@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "dev:teste": "node --env-file=.env.test server.js",
     "test": "jest --verbose --runInBand",
     "postinstall": "prisma generate"
   },
