@@ -102,7 +102,7 @@ class Tarefa {
     if (data.idprioridade !== undefined || data.prioridade_id !== undefined) {
       const pid = Number(data.idprioridade ?? data.prioridade_id);
       add('idprioridade', pid);
-      values.push(pid); sets.push(`prioridade = (SELECT lower(nome) FROM prioridades WHERE id = $${values.length})`);
+      values.push(pid); sets.push(`prioridade = COALESCE((SELECT CASE WHEN lower(nome) LIKE '%baix%' THEN 'baixa' WHEN lower(nome) LIKE '%alt%' THEN 'alta' WHEN lower(nome) LIKE '%urg%' THEN 'urgente' ELSE 'media' END FROM prioridades WHERE id = $${values.length}), 'media')`);
     }
     if (data.usuario_id !== undefined || data.usuarioId !== undefined) add('usuario_id', Number(data.usuario_id ?? data.usuarioId));
     if (data.projeto_id !== undefined || data.projetoId !== undefined) add('projeto_id', Number(data.projeto_id ?? data.projetoId));
